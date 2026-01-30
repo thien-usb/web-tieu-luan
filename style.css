@@ -1,0 +1,350 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif
+}
+body{background:#fff}
+
+/* TOP BAR */
+.top-bar{
+  background:#222;color:#fff;
+  display:flex;justify-content:space-between;
+  padding:8px 5%;font-size:14px
+}
+.top-bar span{margin-right:15px}
+.top-right a{color:#fff;margin-left:15px;text-decoration:none}
+
+/* HEADER */
+header{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:15px 5%;border-bottom:1px solid #ddd
+}
+.logo span{color:#f7941d}
+
+/* MENU */
+.menu ul{list-style:none;display:flex;gap:20px}
+.menu a{text-decoration:none;color:#000;font-weight:bold}
+.menu-item{position:relative}
+.dropdown{
+  display:none;position:absolute;
+  top:30px;left:0;
+  background:#fff;border:1px solid #ccc;
+  min-width:160px;z-index:10
+}
+.dropdown a{
+  display:block;padding:8px 12px;
+  text-decoration:none;color:#000
+}
+.dropdown a:hover{background:#f5f5f5}
+
+/* POPUP */
+.popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:999
+}
+.popup-content{
+  background:#fff;
+  padding:20px;
+  width:300px;
+  text-align:center;
+  border-radius:8px;
+  position:relative
+}
+.popup-content img{
+  width:100%;
+  margin-bottom:10px
+}
+.close{
+  position:absolute;
+  top:5px;
+  right:10px;
+  font-size:22px;
+  cursor:pointer
+}
+.confirm{
+  background:black;
+  color:white;
+  border:none;
+  padding:10px;
+  width:100%;
+  cursor:pointer
+}
+
+/* ICONS */
+.icons{display:flex;gap:10px;align-items:center}
+.icons input{padding:6px}
+
+/* SLIDER */
+#Slide{width:100%;overflow:hidden}
+.aspect-ratio-169{
+  width:100%;
+  display:flex;
+  transition:0.5s
+}
+.aspect-ratio-169 img{
+  width:100%;
+  flex-shrink:0
+}
+.dots{text-align:center;margin:10px}
+.dot{
+  display:inline-block;
+  width:10px;
+  height:10px;
+  background:#ccc;
+  border-radius:50%;
+  margin:0 5px;
+  cursor:pointer
+}
+.dot.active{background:#000}
+
+/* PRODUCTS */
+.products{width:90%;margin:40px auto}
+
+.product-list{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:20px
+}
+
+.product{
+  border:1px solid #ddd;
+  padding:15px;
+  text-align:center
+}
+
+/* ✅ FIX QUAN TRỌNG: CHỈ ẢNH SẢN PHẨM */
+.product > img{
+  width:100%;
+  height:220px;
+  object-fit:cover
+}
+
+.product button,
+.buy-btn{
+  background:#000;
+  color:#fff;
+  border:none;
+  padding:6px 12px;
+  margin-top:5px;
+  cursor:pointer
+}
+
+/* PRODUCT DETAIL */
+.product-detail{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999
+}
+
+.detail-content{
+  background:#fff;
+  width:900px;
+  max-width:95%;
+  display:flex;
+  gap:30px;
+  padding:30px;
+  position:relative
+}
+
+.detail-close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:28px;
+  cursor:pointer
+}
+
+.detail-left img{width:350px}
+
+.detail-right{flex:1}
+
+.detail-price{
+  color:red;
+  font-size:22px;
+  margin:10px 0
+}
+
+.quantity{
+  display:flex;
+  align-items:center;
+  margin:20px 0
+}
+
+.quantity button{
+  width:35px;
+  height:35px
+}
+
+.quantity input{
+  width:50px;
+  text-align:center;
+  margin:0 10px
+}
+
+.detail-buttons{
+  display:flex;
+  gap:15px
+}
+
+.add-cart{
+  background:orange;
+  border:none;
+  padding:12px 20px;
+  color:#fff;
+  cursor:pointer
+}
+
+.buy-now{
+  background:#333;
+  border:none;
+  padding:12px 20px;
+  color:#fff;
+  cursor:pointer
+}
+
+/* NEWSLETTER */
+.newsletter{
+  background:#f7941d;
+  padding:40px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fff
+}
+.newsletter input{
+  padding:10px;
+  width:250px;
+  border:none
+}
+.newsletter button{
+  padding:10px 20px;
+  border:none;
+  background:#ff6600;
+  color:#fff;
+  cursor:pointer
+}
+
+/* FOOTER */
+.footer{
+  background:#f8f8f8;
+  padding:40px 0 0
+}
+
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  padding:0 15px
+}
+
+.footer-col h4{
+  font-size:15px;
+  margin-bottom:15px;
+  color:#333
+}
+
+.footer-col a{
+  display:block;
+  color:#666;
+  font-size:14px;
+  margin-bottom:8px;
+  text-decoration:none
+}
+
+.footer-col a:hover{color:#ff6600}
+
+/* LOGO GRID */
+.logo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px
+}
+
+.logo-grid img{
+  width:100%;
+  background:#fff;
+  padding:5px;
+  border-radius:6px
+}
+
+/* SHIPPING SLIDER */
+.shipping-slider{
+  height:200px;
+  overflow:hidden;
+  position:relative
+}
+
+.shipping-slider img{
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  opacity:0;
+  transition:opacity 0.5s
+}
+
+.shipping-slider img.active{opacity:1}
+
+/* FOOTER BOTTOM */
+.footer-bottom{
+  margin-top:30px;
+  padding:15px;
+  background:#eee;
+  text-align:center;
+  font-size:13px;
+  color:#666
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .footer-container{grid-template-columns:1fr 1fr}
+  .product-list{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:480px){
+  .footer-container{grid-template-columns:1fr}
+  .product-list{grid-template-columns:1fr}
+}
+
+/* CONTACT FLOAT (ZALO – MESS – PHONE) */
+.contact-float{
+  position:fixed;
+  bottom:80px;
+  right:20px;
+  z-index:9999
+}
+
+.contact-main img{
+  width:55px;
+  height:55px;
+  cursor:pointer;
+  object-fit:contain
+}
+
+.contact-items{
+  display:none;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:10px
+}
+
+.contact-items.show{display:flex}
+
+.contact-items img{
+  width:45px;
+  height:45px;
+  object-fit:contain
+}

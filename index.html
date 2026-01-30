@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>CUULONG SHOP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===== BASIC ===== */
+body{margin:0;font-family:Arial}
+a{text-decoration:none;color:#000}
+img{max-width:100%}
+
+/* ===== TOP BAR ===== */
+.top-bar{
+  background:#333;color:#fff;
+  display:flex;justify-content:space-between;
+  padding:8px 40px;font-size:14px
+}
+.top-bar a{color:#fff;margin-left:15px}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:15px 40px;border-bottom:1px solid #eee
+}
+.logo span{color:red}
+.menu ul{display:flex;list-style:none;gap:20px}
+.menu-item{position:relative}
+.dropdown{
+  display:none;position:absolute;
+  background:#fff;border:1px solid #ddd;
+  top:100%;left:0
+}
+.dropdown a{display:block;padding:8px 15px}
+
+/* ===== ICON SEARCH ===== */
+.icons{display:flex;gap:10px;align-items:center}
+.icons input{padding:5px}
+
+/* ===== SLIDER ===== */
+#Slide{width:100%;overflow:hidden}
+.aspect-ratio-169{display:flex}
+.aspect-ratio-169 img{width:100%}
+
+/* ===== PRODUCTS ===== */
+.products{padding:40px}
+.product-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px
+}
+.product{
+  border:1px solid #eee;
+  padding:15px;text-align:center
+}
+.buy-btn{
+  background:#000;color:#fff;
+  border:none;padding:8px 15px;cursor:pointer
+}
+
+/* ===== POPUP DETAIL ===== */
+.product-detail{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;justify-content:center;
+  align-items:center;z-index:9999
+}
+.detail-content{
+  background:#fff;width:900px;
+  max-width:95%;display:flex;
+  gap:30px;padding:30px;
+  position:relative
+}
+.detail-close{
+  position:absolute;top:10px;right:15px;
+  font-size:26px;cursor:pointer
+}
+.detail-left img{width:320px}
+.detail-price{color:red;font-size:22px}
+.quantity{display:flex;align-items:center;margin:20px 0}
+.quantity button{width:35px;height:35px}
+.quantity input{width:50px;text-align:center}
+.detail-buttons{display:flex;gap:15px}
+.add-cart{background:orange;border:none;padding:12px 20px;color:#fff}
+.buy-now{background:#333;border:none;padding:12px 20px;color:#fff}
+/* ===== FLOAT CONTACT ===== */
+.contact-float{
+  position:fixed;
+  right:20px;
+  bottom:80px;
+  z-index:9999
+}
+.contact-main img{
+  width:56px;
+  height:56px;
+  cursor:pointer
+}
+.contact-items{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px
+}
+.contact-items.show{display:flex}
+.contact-items img{
+  width:45px;
+  height:45px;
+  object-fit:contain
+}
+</style>
+</head>
+
+<body>
+  
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div>
+    <span><i class="fa fa-phone"></i> 0123456789</span>
+    <span><i class="fa fa-envelope"></i> hotro@cuulongshop.com</span>
+  </div>
+  <div class="top-right">
+    <a href="#">Đăng nhập</a>
+    <a href="#">Đăng ký</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo"><h2>CUULONG<span>SHOP</span></h2></div>
+
+  <nav class="menu">
+  <ul>
+
+    <!-- NỮ -->
+    <li class="menu-item">
+      <a href="#" onclick="toggleMenu('nu')">NỮ ▼</a>
+      <div id="nu" class="dropdown">
+        <a href="#">Hàng mới về</a>
+        <a href="#">Áo</a>
+        <a href="#">Quần</a>
+      </div>
+    </li>
+    
+
+    <!-- NAM -->
+    <li class="menu-item">
+      <a href="#" onclick="toggleMenu('nam')">NAM ▼</a>
+      <div id="nam" class="dropdown">
+        <a href="#">Áo nam</a>
+        <a href="#">Quần nam</a>
+        <a href="#">Vest</a>
+      </div>
+    </li>
+
+    <!-- TRẺ EM -->
+    <li class="menu-item">
+      <a href="#" onclick="toggleMenu('treem')">TRẺ EM ▼</a>
+      <div id="treem" class="dropdown">
+        <a href="#">Bé trai</a>
+        <a href="#">Bé gái</a>
+      </div>
+    </li>
+
+    <!-- SALE -->
+    <li class="menu-item">
+      <a href="#" onclick="toggleMenu('sale')">SALE ▼</a>
+      <div id="sale" class="dropdown">
+        <a href="#">Giảm 20%</a>
+        <a href="#">Giảm 50%</a>
+      </div>
+    </li>
+
+    <!-- BỘ SƯU TẬP -->
+    <li class="menu-item">
+      <a href="#" onclick="toggleMenu('bst')">BỘ SƯU TẬP ▼</a>
+      <div id="bst" class="dropdown">
+        <a href="#">Xuân - Hè</a>
+        <a href="#">Thu - Đông</a>
+      </div>
+    </li>
+
+  </ul>
+</nav>
+
+
+  <div class="icons">
+    <input placeholder="Tìm kiếm">
+    <i class="fa fa-search"></i>
+    <i class="fa fa-user"></i>
+    <i class="fa fa-bag-shopping"></i>
+  </div>
+</header>
+
+<section id="Slide">
+<div class="aspect-ratio-169">
+    <img src = "images/Slide/1.jpg">
+    <img src = "images/Slide/2.jpg">
+    <img src = "images/Slide/3.jpg">
+    <img src = "images/Slide/4.jpg">
+
+</div>
+<div class="dots">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+
+</section>
+
+<!-- SLIDER -->
+<section id="Slide">
+  <div class="aspect-ratio-169" id="slider">
+    <img src="https://via.placeholder.com/1200x400">
+    <img src="https://via.placeholder.com/1200x400/ccc">
+    <img src="https://via.placeholder.com/1200x400/aaa">
+  </div>
+  <div class="dots">
+    <span class="dot active" onclick="showSlide(0)"></span>
+    <span class="dot" onclick="showSlide(1)"></span>
+    <span class="dot" onclick="showSlide(2)"></span>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <h2 id="title">SẢN PHẨM</h2>
+
+  <div class="product-list">
+
+     <!-- ÁO NỮ -->
+  <div class="product">
+    <img src="images/ao-nu/ao-1.jpg">
+    <h3>Áo nữ</h3>
+    <p>390.000đ</p>
+    <button class="buy-btn"
+      data-name="Áo nữ"
+      data-price="390.000đ"
+      data-img="images/ao-nu/ao-1.jpg">Mua ngay</button>
+  </div>
+
+  <!-- QUẦN NỮ -->
+  <div class="product">
+    <img src="images/quan-nu/quan-1.jpg">
+    <h3>Quần nữ</h3>
+    <p>520.000đ</p>
+    <button class="buy-btn"
+      data-name="Quần nữ"
+      data-price="520.000đ"
+      data-img="images/quan-nu/quan-1.jpg">Mua ngay</button>
+  </div>
+
+  <!-- ÁO NAM -->
+  <div class="product">
+    <img src="images/ao-nam/ao-1.jpg">
+    <h3>Áo nam</h3>
+    <p>450.000đ</p>
+    <button class="buy-btn"
+      data-name="Áo nam"
+      data-price="450.000đ"
+      data-img="images/ao-nam/ao-1.jpg">Mua ngay</button>
+  </div>
+
+  <!-- QUẦN NAM -->
+  <div class="product">
+    <img src="images/quan-nam/quan-1.jpg">
+    <h3>Quần nam</h3>
+    <p>600.000đ</p>
+    <button class="buy-btn"
+      data-name="Quần nam"
+      data-price="600.000đ"
+      data-img="images/quan-nam/quan-1.jpg">Mua ngay</button>
+  </div>
+
+  <!-- TRẺ EM -->
+  <div class="product">
+    <img src="images/tre-em/ao-1.jpg">
+    <h3>Trẻ em</h3>
+    <p>100.000đ</p>
+    <button class="buy-btn"
+      data-name="Trẻ em"
+      data-price="100.000đ"
+      data-img="images/tre-em/ao-1.jpg">Mua ngay</button>
+  </div>
+
+  <!-- ĐỒ BỘ -->
+  <div class="product">
+    <img src="images/tre-em/bo-1.jpg">
+    <h3>Bộ trẻ em</h3>
+    <p>200.000đ</p>
+    <button class="buy-btn"
+      data-name="Bộ trẻ em"
+      data-price="200.000đ"
+      data-img="images/tre-em/bo-1.jpg">Mua ngay</button>
+  </div>
+
+</section>
+<!-- POPUP CHI TIẾT -->
+<div id="productDetail" class="product-detail">
+  <div class="detail-content">
+    <span class="detail-close">&times;</span>
+
+    <div class="detail-left">
+      <img id="detail-img">
+    </div>
+
+    <div class="detail-right">
+      <h2 id="detail-name"></h2>
+      <p class="detail-brand">1980Books</p>
+      <p class="detail-price" id="detail-price"></p>
+
+      <div class="quantity">
+        <button onclick="changeQty(-1)">-</button>
+        <input id="qty" value="1">
+        <button onclick="changeQty(1)">+</button>
+      </div>
+
+      <div class="detail-buttons">
+        <button class="add-cart">THÊM VÀO GIỎ</button>
+        <button class="buy-now">MUA NGAY</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- FEATURED -->
+<h2>SẢN PHẨM NỔI BẬT</h2>
+
+    <div class="product-list">
+        <div class="product">
+            <img src="images/ao-so-mi.jpg/Polomanor_Somi_ExtraC_XanhNhat.webp">
+            <h3>Áo sơ mi nam</h3>
+            <p>450.000đ</p>
+            <button>Mua ngay</button>
+        </div>
+
+        <div class="product">
+            <img src="images/vay-nu.jpg/dam-trang-du-tiec-cao-cap-dang-xoe-dai-co-v-hl28-04.webp">
+            <h3>Váy nữ cao cấp</h3>
+            <p>690.000đ</p>
+            <button>Mua ngay</button>
+        </div>
+
+        <div class="product">
+           <img src="images/ao-thun.jpg/images.jpg">
+            <h3>Áo thun basic</h3>
+            <p>320.000đ</p>
+            <button>Mua ngay</button>
+ <!-- FLOAT CONTACT -->
+<div class="contact-float">
+  <div class="contact-main" onclick="toggleContact()">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg">
+  </div>
+
+  <div class="contact-items" id="contactItems">
+    <a href="https://zalo.me/0123456789" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg">
+    </a>
+    <a href="https://m.me/yourpage" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg">
+    </a>
+    <a href="https://www.tiktok.com/@yourtiktok" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/TikTok_logo.svg">
+    </a>
+    <a href="tel:0123456789">
+      <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">
+    </a>
+  </div>
+</div>
+
+
+    <!-- LÊN ĐẦU TRANG -->
+    <button class="contact-item top" onclick="scrollToTop()">
+        <i class="fa-solid fa-angle-up"></i>
+    </button>
+
+</div>
+
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div>
+    <h3>ĐĂNG KÝ NHẬN EMAIL</h3>
+    <p>Nhận ưu đãi & sản phẩm mới</p>
+  </div>
+  <div>
+    <input id="email" placeholder="Nhập email">
+    <button onclick="registerEmail()">Đăng ký</button>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-top">
+
+    <div class="footer-col">
+        <h4>VỀ CÔNG TY</h4>
+        <a href="#">Giới thiệu công ty</a>
+        <a href="#">Tuyển dụng</a>
+        <a href="#">Chương trình đại lý</a>
+        <a href="#">Chính sách bảo mật</a>
+        <a href="#">Chính sách đổi trả</a>
+    </div>
+
+    <div class="footer-col">
+        <h4>TRỢ GIÚP</h4>
+        <a href="#">Hướng dẫn mua hàng</a>
+        <a href="#">Phương thức thanh toán</a>
+        <a href="#">Phương thức vận chuyển</a>
+    </div>
+    <div class="footer-col">
+        <h4>Vận Chuyển</h4>
+        <img src="images/Van chuyen/vc1.jpg">>
+        <img src="images/Van chuyen/vc2.jpg">>
+       
+    </div>
+
+          <h4>CHẤP NHẬN THANH TOÁN</h4>
+        <img src="images/Ngan Hang/nh1.jpg">
+
+
+    <div class="footer-col">
+     <div id="productDetail" class="product-detail">
+  <div class="detail-content">
+    <span class="detail-close">&times;</span>
+
+    <div class="detail-left">
+      <img id="detail-img">
+    </div>
+
+    <div class="detail-right">
+      <h2 id="detail-name"></h2>
+      <p class="detail-price" id="detail-price"></p>
+
+      <div class="quantity">
+        <button onclick="changeQty(-1)">-</button>
+        <input id="qty" value="1">
+        <button onclick="changeQty(1)">+</button>
+      </div>
+
+      <div class="detail-buttons">
+        <button class="add-cart">THÊM VÀO GIỎ</button>
+        <button class="buy-now">MUA NGAY</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleContact(){
+    const items = document.getElementById("contactItems");
+    items.classList.toggle("show");
+}
+</script>
+
+
+<!-- SCRIPT -->
+<script>
+function toggleMenu(id){
+  document.querySelectorAll('.dropdown').forEach(d=>{
+    if(d.id!==id) d.style.display='none'
+  })
+  const el=document.getElementById(id)
+  el.style.display = el.style.display==='block'?'none':'block'
+}
+
+const detail=document.getElementById("productDetail")
+const dImg=document.getElementById("detail-img")
+const dName=document.getElementById("detail-name")
+const dPrice=document.getElementById("detail-price")
+const qty=document.getElementById("qty")
+
+document.querySelectorAll(".buy-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    dImg.src=btn.dataset.img
+    dName.innerText=btn.dataset.name
+    dPrice.innerText=btn.dataset.price
+    qty.value=1
+    detail.style.display="flex"
+  }
+})
+
+document.querySelector(".detail-close").onclick=()=>{
+  detail.style.display="none"
+}
+
+function changeQty(n){
+  let q=parseInt(qty.value)
+  q+=n
+  if(q<1) q=1
+  qty.value=q
+}
+</script>
+
+</body>
+</html>
